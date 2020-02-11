@@ -1,46 +1,98 @@
 ## Configuration Options  
   
-This project used by default Azure SignalR Service, Azure Active Directory, Cache Redis for Azure and Authentification. This configuration can be modify by altering _Startup.cs_.  
+This project used by default Azure SignalR Service, Azure Active Directory, Cache Redis for Azure and Authentification. This configuration can be modify mostly by altering _Startup.cs_.  
+  
+* [[Disable the Authentification|#disable-the-authentification]]  
+* [[Disable SignalR Service Azure|#disable-signalR-service-azure]]  
+* [[Disable Cache Redis for Azure|#disable-cache-redis-for-azure]]  
+* [[Disable Key Vault|#disable-key-vault]]  
 
 ***
 
 ### Disable the Authentification  
   
+In _Startup.cs_ :  
+  
 Comment the region Authentification with Azure Active Directory in the method **ConfigureServices** :  
 `
-             
+    //For AAD : get secret values from Key vault for the configuration in appsettings.json
+    Configuration["AzureAd:TenantId"] = Configuration["AADTenantId"];
+    Configuration["AzureAd:ClientId"] = Configuration["AADClientId"];
 
-            //For AAD : get secret values from Key vault for the configuration in appsettings.json
-            Configuration["AzureAd:TenantId"] = Configuration["AADTenantId"];
-            Configuration["AzureAd:ClientId"] = Configuration["AADClientId"];
+    services.AddAuthentication(AzureADDefaults.AuthenticationScheme)
+        .AddAzureAD(options => Configuration.Bind("AzureAd", options));
 
-            services.AddAuthentication(AzureADDefaults.AuthenticationScheme)
-                .AddAzureAD(options => Configuration.Bind("AzureAd", options));
-
-            services.AddMvc(options =>
-                {
-                    var policy = new AuthorizationPolicyBuilder()
-                                    .RequireAuthenticatedUser()
-                                    .Build();
-                    options.Filters.Add(new AuthorizeFilter(policy));
-                }).SetCompatibilityVersion(CompatibilityVersion.Version_3_0);
+    services.AddMvc(options =>
+    {
+        var policy = new AuthorizationPolicyBuilder()
+            .RequireAuthenticatedUser()
+            .Build();
+        options.Filters.Add(new AuthorizeFilter(policy));
+    }).SetCompatibilityVersion(CompatibilityVersion.Version_3_0);
              `
   
 And comment the second region Authentification in the method **Configure** :  
-                `app.UseAuthentication();`
+  
+`    app.UseAuthentication();`
 
 ***
 
 ### Disable SignalR Service Azure  
+
+In _Startup.cs_ :  
   
 Comment the line below in the region Signalr in the method **ConfigureServices** :  
-                `services.AddSignalR().AddAzureSignalR(Configuration["signalr"]);`  
+  
+`    services.AddSignalR().AddAzureSignalR(Configuration["signalr"]);`  
   
 And uncomment the line below in the same section :  
-                `services.AddSignalR();`
+  
+`    services.AddSignalR();`
   
 ***
   
 ### Disable Cache Redis for Azure
 
-The only alteration to make is not in the code. The connection string contained in Key Vault should by change from the connection string Cache Redis for Azure to the url used by a local Redis server, such as https://localhost:6379 .  
+There are two alteration to make :  
+* The connection string contained in Key Vault should by change from the connection string Cache Redis for Azure to the url used by a local Redis server, such as _https://localhost:6379_.  
+* In _Connector.cs_ on the client side, change also the Redis key in the Constructor :  
+  
+    `    string cacheConnection = "key"; `  
+  
+***  
+  
+### Disable Key Vault  
+  
+* Comment the region Key Vault in _Program.cs_ :  
+  
+    `.ConfigureAppConfiguration((ctx, builder) =>
+            {
+                var keyVaultEndpoint = "https://orionnetkeyvault.vault.azure.net/";
+                if (!string.IsNullOrEmpty(keyVaultEndpoint))
+                {
+                    var azureServiceTokenProvider = new AzureServiceTokenProvider();
+                    var keyVaultClient = new KeyVaultClient(
+                        new KeyVaultClient.AuthenticationCallback(
+                            azureServiceTokenProvider.KeyVaultTokenCallback));
+                    builder.AddAzureKeyVault(
+                        keyVaultEndpoint, keyVaultClient, new DefaultKeyVaultSecretManager());
+                }
+            })`  
+  
+* Put all the secrets hold by Key Vault in the solution:  
+  
+    * In _appSettings.json_, change the values of **TenantId** and **ClientId** for the Authentification with Azure Active Directory:  
+        `    "TenantId": "key",
+    "ClientId": "key",`  
+  
+    * In _Startup.cs_, comment the two lines below in the region _Authentification with Azure Active Directory_:  
+        `            //For AAD : get secret values from Key vault for the configuration in appsettings.json
+            Configuration["AzureAd:TenantId"] = Configuration["AADTenantId"];
+            Configuration["AzureAd:ClientId"] = Configuration["AADClientId"];`  
+  
+    * In _Startup.cs_, replace **Configuration["signalr"]** by the connection string of Azure SignalR Service in the region SignalR :  
+        `services.AddSignalR().AddAzureSignalR(Configuration["signalr"]);`
+    
+    * In _BaseDataController.cs_, replace **configuration["redis"]** by the connection string of the Redis server in the Constructor :  
+        `return ConnectionMultiplexer.Connect(configuration["redis"]); `  
+        Change also the value in the DataControllers inheriting _BaseDataController.cs_.
