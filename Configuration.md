@@ -15,6 +15,7 @@ In _Startup.cs_ :
   
 Comment the region Authentification with Azure Active Directory in the method **ConfigureServices** :  
 `
+
     //For AAD : get secret values from Key vault for the configuration in appsettings.json
     Configuration["AzureAd:TenantId"] = Configuration["AADTenantId"];
     Configuration["AzureAd:ClientId"] = Configuration["AADClientId"];
@@ -65,28 +66,29 @@ There are two alteration to make :
   
 * Comment the region Key Vault in _Program.cs_ :  
   
-    `.ConfigureAppConfiguration((ctx, builder) =>
-            {
-                var keyVaultEndpoint = "https://orionnetkeyvault.vault.azure.net/";
-                if (!string.IsNullOrEmpty(keyVaultEndpoint))
-                {
-                    var azureServiceTokenProvider = new AzureServiceTokenProvider();
-                    var keyVaultClient = new KeyVaultClient(
-                        new KeyVaultClient.AuthenticationCallback(
-                            azureServiceTokenProvider.KeyVaultTokenCallback));
-                    builder.AddAzureKeyVault(
-                        keyVaultEndpoint, keyVaultClient, new DefaultKeyVaultSecretManager());
-                }
+    `
+    .ConfigureAppConfiguration((ctx, builder) =>  
+            {  
+                var keyVaultEndpoint = "https://orionnetkeyvault.vault.azure.net/";  
+                if (!string.IsNullOrEmpty(keyVaultEndpoint))  
+                {  
+                    var azureServiceTokenProvider = new AzureServiceTokenProvider();  
+                    var keyVaultClient = new KeyVaultClient(  
+                        new KeyVaultClient.AuthenticationCallback(  
+                            azureServiceTokenProvider.KeyVaultTokenCallback));  
+                    builder.AddAzureKeyVault(  
+                        keyVaultEndpoint, keyVaultClient, new DefaultKeyVaultSecretManager());  
+                }  
             })`  
   
-* Put all the secrets hold by Key Vault in the solution:  
+* Put all the secrets hold by Key Vault in the solution or save them in a _secrets.json_ :  
   
     * In _appSettings.json_, change the values of **TenantId** and **ClientId** for the Authentification with Azure Active Directory:  
         `    "TenantId": "key",
     "ClientId": "key",`  
   
     * In _Startup.cs_, comment the two lines below in the region _Authentification with Azure Active Directory_:  
-        `            //For AAD : get secret values from Key vault for the configuration in appsettings.json
+        `            
             Configuration["AzureAd:TenantId"] = Configuration["AADTenantId"];
             Configuration["AzureAd:ClientId"] = Configuration["AADClientId"];`  
   
