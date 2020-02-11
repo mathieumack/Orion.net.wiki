@@ -2,10 +2,10 @@
   
 This project used by default Azure SignalR Service, Azure Active Directory, Cache Redis for Azure and Authentification. This configuration can be modify mostly by altering _Startup.cs_.  
   
-* [[Disable the Authentification|#disable-the-authentification]]  
-* [[Disable SignalR Service Azure|#disable-signalR-service-azure]]  
-* [[Disable Cache Redis for Azure|#disable-cache-redis-for-azure]]  
-* [[Disable Key Vault|#disable-key-vault]]  
+* [Disable the Authentification](#disable-the-authentification)  
+* [Disable SignalR Service Azure](#disable-signalR-service-azure)  
+* [Disable Cache Redis for Azure](#disable-cache-redis-for-azure)  
+* [Disable Key Vault](#disable-key-vault)  
 
 ***
 
