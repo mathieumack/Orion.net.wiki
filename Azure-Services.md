@@ -1,11 +1,11 @@
 ## Azure Services  
 
 This page will help you to create the different Azure Services used in Orion.net :  
-* [[Publish the Application|Publish the Application]]  
-* [[Cache Redis|Cache Redis]]  
-* [[Azure Cache for Redis|Azure Cache for Redis]]  
-* [[Authentification with Azure Active Directory|Authentification with Azure Active Directory]]  
-* [[Azure Key Vault|Azure Key Vault]]  
+* [Publish the Application](#publish-the-application)  
+* [Cache Redis](#cache-redis)  
+* [Azure Cache for Redis](#azure-for-redis)  
+* [Authentification with Azure Active Directory](#authentification-with-azure-active-directory)  
+* [Azure Key Vault](#azure-key-vault)  
     
 If you want to disable one or more Azure Services, modify the [[Configuration|Configuration]].  
 
@@ -30,7 +30,7 @@ Settings to configure on your **App Service** in **Azure Portal**.
 For a local solution, you don't need to use Azure Cache for Redis. 
 Install a server Redis : [link to Release](https://github.com/MicrosoftArchive/redis/releases).  
   
-In this case, the connection string in the Key Vault will be Redis Server's URL. (See [[Azure Key Vault|Azure Key Vault]] for more details)  
+In this case, the connection string in the Key Vault will be Redis Server's URL. (See [Azure Key Vault](#azure-key-vault) for more details)  
   
 ***  
 
@@ -42,7 +42,7 @@ In **Portal Azure** :
     Name it and put it in the same Ressource Group as your App Service and Key Vault.
 
 2. The connection string is in **Settings** -> **Access Keys**
-    This connection string will be put in a secret in the Key Vault. (See [[Azure Key Vault|Azure Key Vault]] for more details)  
+    This connection string will be put in a secret in the Key Vault. (See [Azure Key Vault](#azure-key-vault) for more details)  
   
 ***  
   
@@ -60,7 +60,7 @@ In Portal Azure, go to your Active Directory.
 _http://localhost:1234_ and _https://localhost:1234/Home/Index/_ will not work unless you change the **CallBackPath** in _appSettings.json_.  
   
 2. Still in **App Registrations** -> Select your own app.  
-    In **Overview**, you will have access to your _ClientId_ and _TenantId_. You will need to add them in your secrets in Key Vault. (See [[Azure Key Vault|Azure Key Vault]] for more details)  
+    In **Overview**, you will have access to your _ClientId_ and _TenantId_. You will need to add them in your secrets in Key Vault. (See [Azure Key Vault](#azure-key-vault) for more details)  
   
 3. In **Manage** -> **Authentification**  
     You will find your **Redirect URI** and the **Supported Account Types**.  
@@ -74,9 +74,9 @@ _http://localhost:1234_ and _https://localhost:1234/Home/Index/_ will not work u
   
 2. **Add the secrets needed** by Orion.net :  
     * For Azure SignalR Service :  
-        "signalr" = "Endpoint=https://<name>.service.signalr.net;AccessKey=<key>;Version=1.0;"  
+        "signalr" = "Endpoint=https://AppName.service.signalr.net;AccessKey=Key;Version=1.0;"  
     * For Redis :  
-        "redis" = "<name>.redis.cache.windows.net:6380,password=<password>,ssl=True,abortConnect=False"  
+        "redis" = "CacheName.redis.cache.windows.net:6380,password=Key,ssl=True,abortConnect=False"  
         (Cache Redis for Azure **or** Local Redis server's URL (_example : https://localhost:6379_))  
     * For Authentification with Azure Active Directory :  
         "AADTenantId" = "tenantId"  
@@ -87,7 +87,7 @@ _http://localhost:1234_ and _https://localhost:1234/Home/Index/_ will not work u
     In **Azure Portal**, on the Key Vault page you just created, click on **Access Policies** in the Section **Settings**.  
 
     Click on **Add a new Policy** :  In **Select Principal** search for your application. If you can't find it, please see 
-    [[Publish the Application|Publish the Application]] to enable the application identity.  
+    [Publish the Application](#publish-the-application) to enable the application identity.  
     Give the application the possibility to get secret from the Key Vault.  
   
 4. In _Program.cs_, put the **DNS Name** of your Key Vault in the variable _keyVaultEndpoint_ located in the region _Key Vault_ :  
