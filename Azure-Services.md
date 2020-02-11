@@ -12,13 +12,16 @@ If you want to disable one or more Azure Services, modify the [[Configuration|Co
 ***
   
 ### Publish the Application  
-Settings to configure on your **App Service** in **Azure Portal**.
+  
+Settings to configure on your **App Service** in **Azure Portal**.  
   
 1. Environmental Parameter :  
+  
     In **Settings** -> **Configuration** : Add a **New Application Setting** : "ASPNETCORE_ENVIRONMENT" : "Development"  
     This environmental parameter is locally present in _lauchSettings.json_, but the file will be ignored at the publication. So you need to add it manually.  
   
 2. Activate the Identity of the application :  
+  
     In **Settings** -> **Identity** : Activate **Status** to **On**. 
    
     Once the system assigned managed identity is enabled, this resource will be registered with Azure Active Directory. After being registered, you can control its access to other services like storage accounts. [For more details](http://go.microsoft.com/fwlink/?LinkId=854449)  
@@ -39,18 +42,21 @@ In this case, the connection string in the Key Vault will be Redis Server's URL.
 In **Portal Azure** :  
   
 1. Create a **New Ressource** -> Select **Azure Cache for Redis**  
+  
     Name it and put it in the same Ressource Group as your App Service and Key Vault.
 
-2. The connection string is in **Settings** -> **Access Keys**
+2. The connection string is in **Settings** -> **Access Keys**  
+  
     This connection string will be put in a secret in the Key Vault. (See [Azure Key Vault](#azure-key-vault) for more details)  
   
 ***  
   
 ### Authentification with Azure Active Directory
   
-In Portal Azure, go to your Active Directory.  
+In **Portal Azure**, go to your **Active Directory**.  
   
 1. In **Manage** -> **App Registrations** -> Add a **New Registration**  
+  
     * Enter your application name  
     * Select the account types authorized for the Authentification  
     * Add a Redirect URL : the URI of your application ending with _/Home/Index_  
@@ -59,10 +65,12 @@ In Portal Azure, go to your Active Directory.
         For example if my URI is _https://localhost:1234_, then the CallBack URI will be _https://localhost:1234/Home/Index_.  
 _http://localhost:1234_ and _https://localhost:1234/Home/Index/_ will not work unless you change the **CallBackPath** in _appSettings.json_.  
   
-2. Still in **App Registrations** -> Select your own app.  
+2. Still in **App Registrations** -> Select your own app  
+  
     In **Overview**, you will have access to your _ClientId_ and _TenantId_. You will need to add them in your secrets in Key Vault. (See [Azure Key Vault](#azure-key-vault) for more details)  
   
 3. In **Manage** -> **Authentification**  
+  
     You will find your **Redirect URI** and the **Supported Account Types**.  
     In **Implicite Grant**, check **ID tokens**.  
   
@@ -73,6 +81,7 @@ _http://localhost:1234_ and _https://localhost:1234/Home/Index/_ will not work u
 1. **Create an Azure Key Vault** :  [Link to documentation azure to create a Key Vault](https://docs.microsoft.com/fr-fr/azure/key-vault/quick-create-portal))  
   
 2. **Add the secrets needed** by Orion.net :  
+  
     * For Azure SignalR Service :  
         "signalr" = "Endpoint=https://AppName.service.signalr.net;AccessKey=Key;Version=1.0;"  
     * For Redis :  
@@ -91,6 +100,7 @@ _http://localhost:1234_ and _https://localhost:1234/Home/Index/_ will not work u
     Give the application the possibility to get secret from the Key Vault.  
   
 4. In _Program.cs_, put the **DNS Name** of your Key Vault in the variable _keyVaultEndpoint_ located in the region _Key Vault_ :  
+  
     `var keyVaultEndpoint = "https://<name>.vault.azure.net/";`  
 
 
