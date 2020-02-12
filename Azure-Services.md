@@ -97,7 +97,7 @@ _http://localhost:1234/Home/Index_ and _https://localhost:1234/Home/Index/_ will
 
     Click on **Add a new Policy** :  In **Select Principal** search for your application. If you can't find it, please see 
     [Publish the Application](#publish-the-application) to enable the application identity.  
-    Give the application the possibility to get secret from the Key Vault.  
+    Give your application at least the possibility to get secrets from the Key Vault.  
   
 4. In _Program.cs_, put the **DNS Name** of your Key Vault in the variable _keyVaultEndpoint_ located in the region _Key Vault_ :  
   
