@@ -43,7 +43,7 @@ In **Portal Azure** :
   
 1. Create a **New Ressource** -> Select **Azure Cache for Redis**  
   
-    Name it and put it in the same Ressource Group as your App Service and Key Vault.
+    Name it and put it in the same Ressource Group as your other Azure services.
 
 2. The connection string is in **Settings** -> **Access Keys**  
   
