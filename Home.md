@@ -6,8 +6,8 @@ Welcome to the **Orion.net** wiki!
   
 ### Set up the Azure Services  
   
-If you need more indications to Publish this application or create the different Azure Services used, see [[Azure Services|Azure Services]].  
+If you need more indications in order to Publish this application or create the different Azure Services used, see [[Azure Services|Azure Services]].  
   
 ### Edit the Configuration  
   
-If you don't want to use one or more Azure Services, you need to change the Configuration. See [[Configuration|Configuration]].
+If you don't want to use one or more Azure Services, you will need to change the Configuration of the project. See [[Configuration|Configuration]].
