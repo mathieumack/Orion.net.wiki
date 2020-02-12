@@ -54,8 +54,10 @@ And uncomment the line below in the same region :
   
 ### Disable Cache Redis for Azure
 
-There are two alteration to make :  
+There is only one alteration to make :  
 * The connection string contained in Key Vault should by change from the connection string Cache Redis for Azure to the URL used by a local Redis server, such as _https://localhost:6379_.  
+  
+For more informations to set up a local Redis Server, see [Azure Services - Cache Redis](https://github.com/mathieumack/Orion.net/wiki/Azure-Services#cache-redis)
   
 ***  
   
