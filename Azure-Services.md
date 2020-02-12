@@ -61,9 +61,9 @@ In **Portal Azure**, go to your **Active Directory**.
     * Select the account types authorized for the Authentification  
     * Add a Redirect URL : the URI of your application ending with _/Home/Index_  
           
-        Be careful, the URL of your application should be exactly from _https_ to the last _/_.  
-        For example if my URI is _https://localhost:1234_, then the CallBack URI will be _https://localhost:1234/Home/Index_.  
-_http://localhost:1234_ and _https://localhost:1234/Home/Index/_ will not work unless you change the **CallBackPath** in _appSettings.json_.  
+        Be careful, the URI of your application should be exactly the same as the Redirect URL from the first _https_ to the last _/_.  
+        For example if the app's URI is _https://localhost:1234_, then the CallBack URI will be _https://localhost:1234/Home/Index_.  
+_http://localhost:1234/Home/Index_ and _https://localhost:1234/Home/Index/_ will not work unless you change the **CallBackPath** in _appSettings.json_.  
   
 2. Still in **App Registrations** -> Select your own app  
   
