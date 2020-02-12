@@ -7,7 +7,7 @@ This page will help you to create and adjust the different Azure Services used i
 * [Authentification with Azure Active Directory](#authentification-with-azure-active-directory)  
 * [Azure Key Vault](#azure-key-vault)  
     
-If you want to disable one or more Azure Services, you will need to modify the [[Configuration|Configuration]].  
+If you want to disable one or more Azure Services, you will need to modify the [[Edit Configuration|Edit Configuration]].  
 
 ***
   
