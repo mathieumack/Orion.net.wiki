@@ -30,9 +30,9 @@ Settings to configure on your **App Service** in **Azure Portal**.
 
 ### Cache Redis
   
-For a local solution, you don't need to use Azure Cache for Redis. 
-Install a server Redis : [link to Release](https://github.com/MicrosoftArchive/redis/releases).  
+For a local solution, you don't need to use Azure Cache for Redis.  
   
+Install a server Redis : [link to Release](https://github.com/MicrosoftArchive/redis/releases).  
 In this case, the connection string in the Key Vault will be Redis Server's URL. (See [Azure Key Vault](#azure-key-vault) for more details)  
   
 ***  
