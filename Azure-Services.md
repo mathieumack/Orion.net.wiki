@@ -1,6 +1,6 @@
 ## Azure Services  
 
-This page will help you to create the different Azure Services used in Orion.net :  
+This page will help you to create and adjust the different Azure Services used in Orion.net :  
 * [Publish the Application](#publish-the-application)  
 * [Cache Redis](#cache-redis)  
 * [Azure Cache for Redis](#azure-for-redis)  
