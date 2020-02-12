@@ -56,9 +56,6 @@ And uncomment the line below in the same region :
 
 There are two alteration to make :  
 * The connection string contained in Key Vault should by change from the connection string Cache Redis for Azure to the URL used by a local Redis server, such as _https://localhost:6379_.  
-* In _Connector.cs_ on the client side, change also the _Redis key_ in the **Constructor** :  
-  
-    `    string cacheConnection = "key"; `  
   
 ***  
   
@@ -97,4 +94,3 @@ There are two alteration to make :
     
     * In _BaseDataController.cs_, replace _configuration["redis"]_ by the connection string of the Redis server in the **Constructor** :  
         `return ConnectionMultiplexer.Connect(configuration["redis"]); `  
-        Change also the value in the DataControllers inheriting _BaseDataController.cs_.
