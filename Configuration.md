@@ -13,7 +13,7 @@ This project used by default Azure SignalR Service, Cache Redis for Azure, Authe
   
 In _Startup.cs_ :  
   
-Comment the region Authentification with Azure Active Directory in the method **ConfigureServices** :  
+Comment the region **Authentification with Azure Active Directory** in the method **ConfigureServices** :  
 `
 
     //For AAD : get secret values from Key vault for the configuration in appsettings.json
@@ -32,7 +32,7 @@ Comment the region Authentification with Azure Active Directory in the method **
     }).SetCompatibilityVersion(CompatibilityVersion.Version_3_0);
              `
   
-And comment the second region Authentification in the method **Configure** :  
+And comment the second region **Authentification** in the method **Configure** :  
   
 `    app.UseAuthentication();`
 
@@ -42,11 +42,11 @@ And comment the second region Authentification in the method **Configure** :
 
 In _Startup.cs_ :  
   
-Comment the line below in the region Signalr in the method **ConfigureServices** :  
+Comment the line below in the region **Signalr** in the method **ConfigureServices** :  
   
 `    services.AddSignalR().AddAzureSignalR(Configuration["signalr"]);`  
   
-And uncomment the line below in the same section :  
+And uncomment the line below in the same region :  
   
 `    services.AddSignalR();`
   
@@ -55,8 +55,8 @@ And uncomment the line below in the same section :
 ### Disable Cache Redis for Azure
 
 There are two alteration to make :  
-* The connection string contained in Key Vault should by change from the connection string Cache Redis for Azure to the url used by a local Redis server, such as _https://localhost:6379_.  
-* In _Connector.cs_ on the client side, change also the Redis key in the Constructor :  
+* The connection string contained in Key Vault should by change from the connection string Cache Redis for Azure to the URL used by a local Redis server, such as _https://localhost:6379_.  
+* In _Connector.cs_ on the client side, change also the _Redis key_ in the **Constructor** :  
   
     `    string cacheConnection = "key"; `  
   
@@ -83,18 +83,18 @@ There are two alteration to make :
   
 * Put all the secrets hold by Key Vault in the solution or save them in a _secrets.json_ :  
   
-    * In _appSettings.json_, change the values of **TenantId** and **ClientId** for the Authentification with Azure Active Directory:  
+    * In _appSettings.json_, change the values of _TenantId_ and _ClientId_ for the Authentification with Azure Active Directory:  
         `    "TenantId": "key",
     "ClientId": "key",`  
   
-    * In _Startup.cs_, comment the two lines below in the region _Authentification with Azure Active Directory_:  
+    * In _Startup.cs_, comment the two lines below in the region **Authentification with Azure Active Directory**:  
         `            
             Configuration["AzureAd:TenantId"] = Configuration["AADTenantId"];
             Configuration["AzureAd:ClientId"] = Configuration["AADClientId"];`  
   
-    * In _Startup.cs_, replace **Configuration["signalr"]** by the connection string of Azure SignalR Service in the region SignalR :  
+    * In _Startup.cs_, replace _Configuration["signalr"]_ by the connection string of Azure SignalR Service in the region **SignalR** :  
         `services.AddSignalR().AddAzureSignalR(Configuration["signalr"]);`
     
-    * In _BaseDataController.cs_, replace **configuration["redis"]** by the connection string of the Redis server in the Constructor :  
+    * In _BaseDataController.cs_, replace _configuration["redis"]_ by the connection string of the Redis server in the **Constructor** :  
         `return ConnectionMultiplexer.Connect(configuration["redis"]); `  
         Change also the value in the DataControllers inheriting _BaseDataController.cs_.
