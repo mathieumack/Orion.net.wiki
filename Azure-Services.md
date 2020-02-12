@@ -78,7 +78,7 @@ _http://localhost:1234/Home/Index_ and _https://localhost:1234/Home/Index/_ will
   
 ### Azure Key Vault  
   
-1. **Create an Azure Key Vault** :  [Link to documentation azure to create a Key Vault](https://docs.microsoft.com/fr-fr/azure/key-vault/quick-create-portal))  
+1. **Create an Azure Key Vault** :  [Link to documentation azure to create a Key Vault](https://docs.microsoft.com/fr-fr/azure/key-vault/quick-create-portal)  
   
 2. **Add the secrets needed** by Orion.net :  
   
