@@ -1,12 +1,21 @@
 ## Configuration Options  
   
 This project used by default Azure SignalR Service, Cache Redis for Azure, Authentification  Azure Active Directory and Azure Key Vault. This configuration can be modify mostly by altering _Startup.cs_.  
-  
+
+* [Disable Redis](#disable-redis)
 * [Disable the Authentification](#disable-the-authentification)  
 * [Disable SignalR Service Azure](#disable-signalR-service-azure)  
 * [Disable Cache Redis for Azure](#disable-cache-redis-for-azure)  
 * [Disable Key Vault](#disable-key-vault)  
 
+***
+
+### Disable Redis  
+  
+In _BaseDataController.cs_, change the LocalCache() to RedisCache() :  
+  
+`protected ICacheManagement CacheData = new RedisCache();` 
+  
 ***
 
 ### Disable the Authentification  
