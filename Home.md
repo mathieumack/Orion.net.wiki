@@ -10,4 +10,4 @@ If you need more indications in order to Publish this application or create the 
   
 ### Edit Configuration  
   
-If you don't want to use one or more Azure Services, you will need to change the Configuration of the project. See [[Configuration|Edit Configuration]].
+If you don't want to use Redis or one or all Azure Service, you will need to change the Configuration of the project. See [[Configuration|Edit Configuration]].
