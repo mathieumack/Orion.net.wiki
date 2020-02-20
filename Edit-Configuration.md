@@ -70,7 +70,7 @@ There is only one alteration to make :
   
 For more informations to set up a local Redis Server, see [Azure Services - Cache Redis](https://github.com/mathieumack/Orion.net/wiki/Azure-Services#cache-redis)  
   
-To disable completely Redis and use a Local Cache, see [Disable Redis|#disable-redis]  
+To disable completely Redis and use a Local Cache, see [Disable Redis](#disable-redis)  
   
 ***  
   
