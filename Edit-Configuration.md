@@ -12,9 +12,9 @@ This project used by default Azure SignalR Service, Cache Redis for Azure, Authe
 
 ### Disable Redis  
   
-In _BaseDataController.cs_, change the RedisCache() to LocalCache() :  
+In _Startup.cs_, go to the region **CacheManagement** and change the _RedisCache()_ to _LocalCache()_ :  
   
-`protected ICacheManagement CacheData = new LocalCache();` 
+`services.AddSingleton(typeof(ICacheManagement), typeof(RedisCache));` 
   
 ***
 
