@@ -88,7 +88,7 @@ _http://localhost:1234/Home/Index_ and _https://localhost:1234/Home/Index/_ will
         "signalr" = "Endpoint=https://AppName.service.signalr.net;AccessKey=Key;Version=1.0;"  
     * For Redis :  
         "redis" = "CacheName.redis.cache.windows.net:6380,password=Key,ssl=True,abortConnect=False"  
-        (Cache Redis for Azure **or** Local Redis server's URL (_example : https://localhost:6379_))  
+        (Cache Redis for Azure **else** use Local Redis server's URL as value)  
     * For Authentification with Azure Active Directory :  
         "AADTenantId" = "tenantId"  
         "AADClientId" = "clientId"  
