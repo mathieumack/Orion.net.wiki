@@ -35,6 +35,8 @@ For a local solution, you don't need to use Azure Cache for Redis.
 Install a server Redis : [link to Release](https://github.com/MicrosoftArchive/redis/releases).  
 In this case, the connection string in the Key Vault will be Redis Server's URL. (See [Azure Key Vault](#azure-key-vault) for more details)  
   
+You don't have to use Redis at all, see [Disable Redis](https://github.com/mathieumack/Orion.net/wiki/Edit-Configuration#disable-redis)
+  
 ***  
 
 ### Azure Cache for Redis
