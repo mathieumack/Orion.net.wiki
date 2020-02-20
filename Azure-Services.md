@@ -4,7 +4,7 @@ This page will help you to create and adjust the different Azure Services used i
 * [Publish the Application](#publish-the-application)  
 * [Cache Redis](#cache-redis)  
 * [Azure Cache for Redis](#azure-for-redis)  
-* [Authentification with Azure Active Directory](#authentification-with-azure-active-directory)  
+* [Authentication with Azure Active Directory](#authentication-with-azure-active-directory)  
 * [Azure Key Vault](#azure-key-vault)  
     
 If you want to disable one or more Azure Services, you will need to modify the [[Edit Configuration|Edit Configuration]].  
@@ -51,14 +51,14 @@ In **Portal Azure** :
   
 ***  
   
-### Authentification with Azure Active Directory
+### Authentication with Azure Active Directory
   
 In **Portal Azure**, go to your **Active Directory**.  
   
 1. In **Manage** -> **App Registrations** -> Add a **New Registration**  
   
     * Enter your application name  
-    * Select the account types authorized for the Authentification  
+    * Select the account types authorized for the Authentication  
     * Add a Redirect URL : the URI of your application ending with _/Home/Index_  
           
         Be careful, the URI of your application should be exactly the same as the Redirect URL from the first _https_ to the last _/_.  
@@ -69,7 +69,7 @@ _http://localhost:1234/Home/Index_ and _https://localhost:1234/Home/Index/_ will
   
     In **Overview**, you will have access to your _ClientId_ and _TenantId_. You will need to add them in your secrets in Key Vault. (See [Azure Key Vault](#azure-key-vault) for more details)  
   
-3. In **Manage** -> **Authentification**  
+3. In **Manage** -> **Authentication**  
   
     You will find your **Redirect URI** and the **Supported Account Types**.  
     In **Implicite Grant**, check **ID tokens**.  
