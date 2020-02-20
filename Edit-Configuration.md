@@ -79,7 +79,7 @@ For more informations to set up a local Redis Server, see [Azure Services - Cach
     `
     .ConfigureAppConfiguration((ctx, builder) =>  
             {  
-                var keyVaultEndpoint = "https://orionnetkeyvault.vault.azure.net/";  
+                var keyVaultEndpoint = "https://<KeyVaultName>.vault.azure.net/";  
                 if (!string.IsNullOrEmpty(keyVaultEndpoint))  
                 {  
                     var azureServiceTokenProvider = new AzureServiceTokenProvider();  
